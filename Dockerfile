@@ -17,12 +17,11 @@ RUN dpkg --add-architecture i386 \
 
 FROM base AS builder
 
-RUN apt update \
- && apt install -y --no-install-recommends \
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
       gcc-multilib \
       libc6-dev:i386 \
       make \
- && apt clean -y \
  && rm -rf /var/lib/apt/lists/*
 
 COPY --chown=bbs:bbs ./bbs ${BBSHOME}
@@ -37,12 +36,11 @@ RUN make clean linux install \
 
 FROM base
 
-RUN apt update \
- && apt install -y --no-install-recommends \
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
       cron \
       libc6:i386 \
       libcrypt1:i386 \
- && apt clean -y \
  && rm -rf /var/lib/apt/lists/*
 
 COPY --from=builder --chown=bbs:bbs ${BBSHOME} ${BBSHOME}
