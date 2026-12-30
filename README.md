@@ -49,6 +49,10 @@ docker build -t easttownbbs .
 docker run --rm -p 2323:23 -it easttownbbs
 ```
 
+> 特別留意：
+> Docker Engine 29.4.2 的預設 seccomp 設定會阻擋 32-bit 程式的網路呼叫，導致 `bbsd` 無法啟動，
+> 請使用 29.4.3 以上版本。
+
 ### 連線方式
 
 **Telnet 連線**（使用 PCMan/KKMan/Welly 等工具）：
