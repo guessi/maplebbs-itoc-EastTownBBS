@@ -48,7 +48,7 @@ COPY --from=builder --chown=bbs:bbs ${BBSHOME} ${BBSHOME}
 WORKDIR ${BBSHOME}
 
 COPY docker-entrypoint.sh .
-COPY crontab.bbs /etc/cron.d/bbs
+COPY --chmod=0644 crontab.bbs /etc/cron.d/bbs
 
 # bhttpd (port 80) is disabled by default, see docker-entrypoint.sh
 EXPOSE 23
