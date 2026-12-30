@@ -29,7 +29,10 @@ COPY --chown=bbs:bbs ./bbs ${BBSHOME}
 USER bbs
 
 WORKDIR ${BBSHOME}/src
-RUN make clean linux install
+# drop sources and objects from runtime image; keep src/sh scripts and the
+# util/tran, util/uno tools that make install leaves in place
+RUN make clean linux install \
+ && find ${BBSHOME}/src -type f \( -name '*.[chop]' -o -name '*.a' -o -name '*.so' \) -delete
 
 FROM base
 
