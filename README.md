@@ -42,7 +42,7 @@ docker build -t easttownbbs .
 
 > 特別留意：
 > 以下指令僅是 Proof-of-concept 展示，因此沒有額外掛載目錄，因此容器終止後資料將會消失。
-> 若需要資料留存，請務必記得修改相關配置，確保資料可以被留存。
+> 若需要資料留存，請參考下方「資料備份與還原」。
 
 ```bash
 docker run --rm -p 2323:23 -it easttownbbs
@@ -72,6 +72,33 @@ http://127.0.0.1:8080
 其餘項目（轉信、排行榜、文章 expire、備份等）以註解保留，
 若需啟用請一併確認 `docker-entrypoint.sh` 中對應元件已啟動。
 特別留意：容器時區固定為 `Asia/Taipei`（UTC+8），BBS 畫面上的時間與排程皆依此時區。
+
+### 資料備份與還原
+
+看板清單 `.BRD` 與帳號索引 `.USR` 位於 `/home/bbs` 根目錄，
+僅掛載 `usr/`、`brd/`、`gem/` 等子目錄會遺漏這兩個檔案，
+因此請以整個 `/home/bbs` 為單位備份。
+
+**啟動容器**（需保留資料時請勿使用 `--rm`）：
+```bash
+docker run -d --name easttownbbs -p 2323:23 easttownbbs
+```
+
+**備份**（容器執行中或停止後皆可）：
+```bash
+docker cp easttownbbs:/home/bbs - > bbs-backup.tar
+```
+
+**還原**（需先移除同名的舊容器；`-a` 保留檔案擁有者，確保 `bbs` 帳號可寫入）：
+```bash
+docker create --name easttownbbs -p 2323:23 easttownbbs
+docker cp -a - easttownbbs:/home < bbs-backup.tar
+docker start easttownbbs
+```
+
+> 特別留意：
+> 備份內含 `bin/` 執行檔，還原至新版 image 時會以舊版執行檔覆蓋新版，
+> 因此僅適用於同一版 image 的備份與還原。
 
 ## 開發與維運困境
 
