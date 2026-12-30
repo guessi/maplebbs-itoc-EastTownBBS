@@ -37,10 +37,13 @@ RUN make clean linux install \
 FROM base
 
 RUN apt-get update \
- && apt-get install -y --no-install-recommends \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
       cron \
       libc6:i386 \
       libcrypt1:i386 \
+      tzdata \
+ && ln -sf /usr/share/zoneinfo/Asia/Taipei /etc/localtime \
+ && echo "Asia/Taipei" > /etc/timezone \
  && rm -rf /var/lib/apt/lists/*
 
 COPY --from=builder --chown=bbs:bbs ${BBSHOME} ${BBSHOME}

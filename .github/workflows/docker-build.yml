@@ -29,6 +29,10 @@ jobs:
           docker logs easttownbbs
           [ "${status}" = "healthy" ]
 
+          tz=$(docker exec easttownbbs date +%z)
+          echo "container timezone: ${tz}"
+          [ "${tz}" = "+0800" ]
+
       - name: Graceful shutdown test
         run: |
           start=$(date +%s)
