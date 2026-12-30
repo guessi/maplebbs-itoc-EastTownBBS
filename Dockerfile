@@ -3,12 +3,13 @@ FROM public.ecr.aws/docker/library/debian:13-slim AS base
 # special notes for i386 system
 # - https://www.debian.org/releases/stable/release-notes/issues.en.html#reduced-support-for-i386
 
+# BBSUID, BBSGID and BBSHOME must match bbs/src/include/config.h,
+# which hardcodes them; changing them here alone will not work
 ENV BBSUID="9999" \
     BBSGID="9999" \
     BBSUSER="bbs" \
     BBSGROUP="bbs" \
-    BBSHOME="/home/bbs" \
-    USRSHELL="/bin/bash"
+    BBSHOME="/home/bbs"
 
 RUN dpkg --add-architecture i386 \
  && groupadd -g ${BBSGID} ${BBSGROUP} \
